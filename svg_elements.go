@@ -483,8 +483,7 @@ func useF(c *svgCursor, attrs []xml.Attr) error {
 		}
 		df, ok := drawFuncs[def.Tag]
 		if !ok {
-			errStr := "Cannot process svg element " + def.Tag
-			return c.handleError(errStr)
+			return c.handleError("Cannot process svg element %s", def.Tag)
 		}
 		if err := df(c, def.Attrs); err != nil {
 			return err
